@@ -22,8 +22,8 @@ const GLYPHS = [
 ];
 
 const PALETTES = [
-  { key: 'light-dark', label: 'Claroscuro' },
-  { key: 'green', label: 'Verde' },
+  { key: 'light-dark', label: 'Amarillo y verde' },
+  { key: 'green', label: 'Verde claro' },
   { key: 'blue', label: 'Azul' },
   { key: 'brown', label: 'Marrón' }
 ];
@@ -46,13 +46,20 @@ setInterval(() => {
   brandGlyph.style.fontVariationSettings = '"GROS" 100, "ALTI" 0, "ROTA" 0';
 }, 1400);
 
-// Palette toggle starting on Claroscuro
+// Cycle through the available palettes
 const paletteToggle = document.getElementById('paletteToggle');
 paletteToggle.addEventListener('click', () => {
   state.paletteIdx = (state.paletteIdx + 1) % PALETTES.length;
   const p = PALETTES[state.paletteIdx];
   root.dataset.palette = p.key;
-  paletteToggle.textContent = `Paleta: ${p.label}`;
+  paletteToggle.setAttribute('aria-label', `Cambiar paleta de colores. Paleta actual: ${p.label}`);
+});
+
+const topbarMenu = document.querySelector('.topbar__menu');
+document.querySelectorAll('.topbar__nav a').forEach(link => {
+  link.addEventListener('click', () => {
+    topbarMenu.open = false;
+  });
 });
 
 function applyAxes(gros = state.gros, alti = state.alti, rota = state.rota) {
@@ -116,6 +123,35 @@ heroDisplay.querySelectorAll('.vf-char').forEach((el) => {
   });
 });
 
+const ringShapes = [
+  { gros: 80, alti: 50 },
+  { gros: 35, alti: 82 },
+  { gros: 96, alti: 24 }
+];
+
+document.querySelectorAll('.ring-cell').forEach((cell, index) => {
+  cell.addEventListener('pointerenter', () => {
+    if (!state.hoverReactive) return;
+    cell.style.fontVariationSettings = '"GROS" 98, "ALTI" 95, "ROTA" var(--r, 0)';
+  });
+  cell.addEventListener('pointerleave', () => {
+    cell.style.fontVariationSettings = '';
+  });
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let shapeIndex = 0;
+    const advanceShape = () => {
+      shapeIndex = (shapeIndex + 1) % ringShapes.length;
+      cell.style.setProperty('--ring-gros', ringShapes[shapeIndex].gros);
+      cell.style.setProperty('--ring-alti', ringShapes[shapeIndex].alti);
+    };
+    window.setTimeout(() => {
+      advanceShape();
+      window.setInterval(advanceShape, 3000);
+    }, 3000 + index * 500);
+  }
+});
+
 const hoverToggle = document.getElementById('hoverToggle');
 hoverToggle.addEventListener('click', () => {
   state.hoverReactive = !state.hoverReactive;
@@ -139,6 +175,14 @@ document.getElementById('resetAxes').addEventListener('click', () => {
   gSlider.value = 1; aSlider.value = 0; rSlider.value = 0;
   applyAxes();
 });
+
+function updateTextureAxes() {
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+  root.style.setProperty('--texture-gros', (32 + progress * 44).toFixed(1));
+  root.style.setProperty('--texture-alti', (70 - progress * 40).toFixed(1));
+}
+window.addEventListener('scroll', updateTextureAxes, { passive: true });
 
 // Tester input & presets
 testerInput.addEventListener('input', () => {
@@ -194,6 +238,18 @@ function syncMasks() {
 }
 [maskGros, maskAlti].forEach(el => el.addEventListener('input', syncMasks));
 
+document.querySelectorAll('.poster-cut__canvas').forEach(canvas => {
+  canvas.addEventListener('pointermove', event => {
+    if (!state.hoverReactive) return;
+    const bounds = canvas.getBoundingClientRect();
+    const horizontal = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+    const vertical = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height));
+    maskGros.value = String(Math.round(1 + horizontal * 99));
+    maskAlti.value = String(Math.round((1 - vertical) * 100));
+    syncMasks();
+  });
+});
+
 document.querySelectorAll('.mask-card').forEach((card) => {
   const select = card.querySelector('.mask-glyph-select');
   const clip = card.querySelector('.poster-cut__clip');
@@ -204,11 +260,27 @@ document.querySelectorAll('.mask-card').forEach((card) => {
   }
 });
 
+document.querySelectorAll('.id-card').forEach(card => {
+  card.addEventListener('pointermove', event => {
+    if (!state.hoverReactive) return;
+    const bounds = card.getBoundingClientRect();
+    const horizontal = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+    const vertical = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height));
+    card.style.setProperty('--module-gros', Math.round(1 + horizontal * 99));
+    card.style.setProperty('--module-alti', Math.round((1 - vertical) * 100));
+  });
+  card.addEventListener('pointerleave', () => {
+    card.style.setProperty('--module-gros', 80);
+    card.style.setProperty('--module-alti', 50);
+  });
+});
+
 // Init
 renderGlyphs();
 applyAxes();
 syncHero();
 syncMasks();
+updateTextureAxes();
 
 // Ambient slow drift
 let ambientTick = 0;

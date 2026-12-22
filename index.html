@@ -8,22 +8,31 @@
 </head>
 <body>
   <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="glyph-texture" aria-hidden="true">
+    <span class="glyph-texture__word glyph-texture__word--one">zxcvb</span>
+    <span class="glyph-texture__word glyph-texture__word--two">zxcvb</span>
+    <span class="glyph-texture__word glyph-texture__word--three">zxcvb</span>
+    <span class="glyph-texture__word glyph-texture__word--four">zxcvb</span>
+  </div>
 
   <header class="topbar">
     <div class="topbar__brand">
       <span id="brandGlyph" class="topotype-sample--brand" aria-hidden="true">a</span>
       <span>TOPOTYPE</span>
     </div>
-    <nav class="topbar__nav" aria-label="Navegación">
-      <a href="#parques">Parques</a>
-      <a href="#muestrario">Glifos</a>
-      <a href="#ejes">Laboratorio</a>
-      <a href="#uniones">Uniones</a>
-      <a href="#mascaras">Carteles</a>
-      <a href="#modulos-identidad">Módulos</a>
-      <a href="#identidad">Identidad</a>
-    </nav>
-    <button id="paletteToggle" class="btn btn--palette" type="button">Paleta: Claroscuro</button>
+    <details class="topbar__menu">
+      <summary>Menú</summary>
+      <nav id="primaryNav" class="topbar__nav" aria-label="Navegación">
+        <a href="#parques">Parques</a>
+        <a href="#muestrario">Glifos</a>
+        <a href="#ejes">Laboratorio</a>
+        <a href="#uniones">Uniones</a>
+        <a href="#mascaras">Carteles</a>
+        <a href="#modulos-identidad">Módulos</a>
+        <a href="#identidad">Identidad</a>
+      </nav>
+    </details>
+    <button id="paletteToggle" class="btn btn--palette" type="button" aria-label="Cambiar paleta de colores. Paleta actual: Amarillo y verde" title="Cambiar paleta de colores"></button>
   </header>
 
   <main>
@@ -139,7 +148,7 @@
     <section id="uniones" class="section section--alt">
       <div class="section__head">
         <h2>Uniones</h2>
-        <p>Ensamblaje horizontal simple: 3 módulos arriba y 3 abajo (4 enlaces curvos y 2 rectas).</p>
+        <p>Seis glifos cambian de forma cada tres segundos, de manera escalonada, y responden al cursor.</p>
       </div>
       <div class="ring-joins topotype-vf">
         <div class="ring-row">
@@ -159,7 +168,7 @@
     <section id="mascaras" class="section">
       <div class="section__head">
         <h2>Carteles / Máscara</h2>
-        <p>Recorte tipográfico sobre fotografías reales de los parques con controles activos de <code>GROS</code>, <code>ALTI</code> e icono.</p>
+        <p>Mueve el cursor sobre cada cartel para ajustar <code>GROS</code> y <code>ALTI</code>, o usa los deslizadores para actualizar todos los carteles.</p>
       </div>
 
       <div class="mask-controls">
@@ -178,12 +187,12 @@
           <div class="poster-cut__header">
             <span class="poster-cut__tag">01 · VOLCÁN</span>
             <h3 class="poster-cut__title">EL TEIDE</h3>
+            <div class="poster-cut__editorial">
+              <p>Cotas volcánicas y coladas basálticas traducidas a un sistema modular variable. La retícula inspira señales de lectura rápida para senderos y zonas de acceso.</p>
+            </div>
           </div>
           <div class="poster-cut__canvas" style="--poster-img:url('assets/img/teide01.jpg')">
             <div class="poster-cut__clip">a</div>
-          </div>
-          <div class="poster-cut__editorial">
-            <p>Cotas volcánicas y coladas basálticas traducidas a un sistema modular variable.</p>
           </div>
           <div class="mask-card__foot">
             <span>TENERIFE</span>
@@ -201,12 +210,12 @@
           <div class="poster-cut__header">
             <span class="poster-cut__tag">02 · CAÑÓN</span>
             <h3 class="poster-cut__title">ORDESA</h3>
+            <div class="poster-cut__editorial">
+              <p>Estratigrafía calcárea y cortes glaciares en el Pirineo aragonés. Los perfiles del relieve orientan una señalética clara entre paredes y valles.</p>
+            </div>
           </div>
           <div class="poster-cut__canvas" style="--poster-img:url('assets/img/ordesamonteperdido01.jpg')">
             <div class="poster-cut__clip">s</div>
-          </div>
-          <div class="poster-cut__editorial">
-            <p>Estratigrafía calcárea y cortes glaciares en el Pirineo aragonés.</p>
           </div>
           <div class="mask-card__foot">
             <span>HUESCA</span>
@@ -224,12 +233,12 @@
           <div class="poster-cut__header">
             <span class="poster-cut__tag">03 · ALTA CUMBRE</span>
             <h3 class="poster-cut__title">SIERRA NEVADA</h3>
+            <div class="poster-cut__editorial">
+              <p>Crestas de alta montaña y curvas de nivel de gran amplitud. El trazo variable diferencia cotas y recorridos en condiciones cambiantes.</p>
+            </div>
           </div>
           <div class="poster-cut__canvas" style="--poster-img:url('assets/img/sierranevada01.jpg')">
             <div class="poster-cut__clip">d</div>
-          </div>
-          <div class="poster-cut__editorial">
-            <p>Crestas de alta montaña y curvas de nivel de gran amplitud.</p>
           </div>
           <div class="mask-card__foot">
             <span>GRANADA</span>
@@ -247,12 +256,12 @@
           <div class="poster-cut__header">
             <span class="poster-cut__tag">04 · GRANITO</span>
             <h3 class="poster-cut__title">GUADARRAMA</h3>
+            <div class="poster-cut__editorial">
+              <p>Canchales, pinares y relieves del Sistema Central. El sistema modular ayuda a identificar rutas, refugios y puntos de orientación.</p>
+            </div>
           </div>
           <div class="poster-cut__canvas" style="--poster-img:url('assets/img/guadarrama01.jpg')">
             <div class="poster-cut__clip">f</div>
-          </div>
-          <div class="poster-cut__editorial">
-            <p>Canchales, pinares y relieves del Sistema Central.</p>
           </div>
           <div class="mask-card__foot">
             <span>MADRID / SEGOVIA</span>
@@ -270,12 +279,12 @@
           <div class="poster-cut__header">
             <span class="poster-cut__tag">05 · PEÑÓN</span>
             <h3 class="poster-cut__title">MONTEAGUDO</h3>
+            <div class="poster-cut__editorial">
+              <p>Hito topográfico aislado con lectura icónica inmediata. Su silueta se adapta a mapas, señalización y piezas editoriales.</p>
+            </div>
           </div>
           <div class="poster-cut__canvas" style="--poster-img:url('assets/img/monteagudo01.jpg')">
             <div class="poster-cut__clip">g</div>
-          </div>
-          <div class="poster-cut__editorial">
-            <p>Hito topográfico aislado con lectura icónica inmediata.</p>
           </div>
           <div class="mask-card__foot">
             <span>MURCIA</span>
@@ -295,7 +304,7 @@
     <section id="modulos-identidad" class="section section--alt">
       <div class="section__head">
         <h2>Módulos</h2>
-        <p>Franja territorial con fotografía y carteles modulares de identidad.</p>
+        <p>Franja territorial y módulos horizontales con letras QWERT variables sobre fotografía.</p>
       </div>
 
       <div class="id-band" style="--band-img:url('assets/img/ordesamonteperdido01.jpg')">
@@ -310,27 +319,18 @@
 
       <div class="id-cards">
         <article class="id-card">
-          <div class="id-card__img" style="background-image:url('assets/img/teide01.jpg')"></div>
-          <div class="id-card__body">
-            <span>MÓDULO A</span>
-            <h3>Señalización de senderos</h3>
-            <p>Lectura de alto contraste sobre piedra, madera y esmalte vitrificado.</p>
+          <div class="id-card__img" style="--module-img:url('assets/img/teide01.jpg')">
+            <span class="topotype-vf id-card__glyph" aria-hidden="true"><span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span><span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span></span>
           </div>
         </article>
         <article class="id-card">
-          <div class="id-card__img" style="background-image:url('assets/img/sierranevada01.jpg')"></div>
-          <div class="id-card__body">
-            <span>MÓDULO B</span>
-            <h3>Cartelería de mirador</h3>
-            <p>Correspondencia directa entre cota altimétrica y grosor del trazo.</p>
+          <div class="id-card__img" style="--module-img:url('assets/img/sierranevada01.jpg')">
+            <span class="topotype-vf id-card__glyph" aria-hidden="true"><span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span><span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span></span>
           </div>
         </article>
         <article class="id-card">
-          <div class="id-card__img" style="background-image:url('assets/img/guadarrama01.jpg')"></div>
-          <div class="id-card__body">
-            <span>MÓDULO C</span>
-            <h3>Edición y archivo</h3>
-            <p>Portadas y guías impresas construidas con el mismo esqueleto geométrico.</p>
+          <div class="id-card__img" style="--module-img:url('assets/img/guadarrama01.jpg')">
+            <span class="topotype-vf id-card__glyph" aria-hidden="true"><span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span><span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span></span>
           </div>
         </article>
       </div>
@@ -340,16 +340,34 @@
     <section id="identidad" class="section">
       <div class="section__head">
         <h2>Identidad</h2>
-        <p>Paleta cromática en franjas horizontales a pantalla completa.</p>
+        <p>Paleta cromática en líneas topográficas gruesas e irregulares.</p>
       </div>
 
       <div class="palette-rows-full">
-        <div class="palette-row-full" style="--c:#5C3D28"><span>#5C3D28</span><small>Estrato</small></div>
-        <div class="palette-row-full" style="--c:#F7F6DF;--ink-s:#123322"><span>#F7F6DF</span><small>Caliza</small></div>
-        <div class="palette-row-full" style="--c:#7D9B5B"><span>#7D9B5B</span><small>Liquen</small></div>
-        <div class="palette-row-full" style="--c:#123322"><span>#123322</span><small>Umbría</small></div>
-        <div class="palette-row-full" style="--c:#134763"><span>#134763</span><small>Abismo</small></div>
-        <div class="palette-row-full" style="--c:#D5E5F2;--ink-s:#123322"><span>#D5E5F2</span><small>Bruma</small></div>
+        <div class="palette-row-full" style="--c:#6C402D">
+          <svg class="palette-row-full__line" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true"><path d="M-60 112 C30 86 82 76 145 100 S250 144 322 118 S424 82 495 100 S604 146 675 120 S775 82 846 104 S957 144 1028 118 S1140 88 1260 112" fill="none" stroke="var(--c)" stroke-width="170" stroke-linecap="round"/></svg>
+          <span>#6C402D</span><small>Marrón oscuro</small>
+        </div>
+        <div class="palette-row-full" style="--c:#F7F4D5;--ink-s:#103424">
+          <svg class="palette-row-full__line" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true"><path d="M-60 112 C30 86 82 76 145 100 S250 144 322 118 S424 82 495 100 S604 146 675 120 S775 82 846 104 S957 144 1028 118 S1140 88 1260 112" fill="none" stroke="var(--c)" stroke-width="170" stroke-linecap="round"/></svg>
+          <span>#F7F4D5</span><small>Amarillo claro</small>
+        </div>
+        <div class="palette-row-full" style="--c:#103424">
+          <svg class="palette-row-full__line" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true"><path d="M-60 112 C30 86 82 76 145 100 S250 144 322 118 S424 82 495 100 S604 146 675 120 S775 82 846 104 S957 144 1028 118 S1140 88 1260 112" fill="none" stroke="var(--c)" stroke-width="170" stroke-linecap="round"/></svg>
+          <span>#103424</span><small>Verde oscuro</small>
+        </div>
+        <div class="palette-row-full" style="--c:#D6EAD4;--ink-s:#103424">
+          <svg class="palette-row-full__line" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true"><path d="M-60 112 C30 86 82 76 145 100 S250 144 322 118 S424 82 495 100 S604 146 675 120 S775 82 846 104 S957 144 1028 118 S1140 88 1260 112" fill="none" stroke="var(--c)" stroke-width="170" stroke-linecap="round"/></svg>
+          <span>#D6EAD4</span><small>Verde claro</small>
+        </div>
+        <div class="palette-row-full" style="--c:#124366">
+          <svg class="palette-row-full__line" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true"><path d="M-60 112 C30 86 82 76 145 100 S250 144 322 118 S424 82 495 100 S604 146 675 120 S775 82 846 104 S957 144 1028 118 S1140 88 1260 112" fill="none" stroke="var(--c)" stroke-width="170" stroke-linecap="round"/></svg>
+          <span>#124366</span><small>Azul oscuro</small>
+        </div>
+        <div class="palette-row-full" style="--c:#D5E7F7;--ink-s:#124366">
+          <svg class="palette-row-full__line" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true"><path d="M-60 112 C30 86 82 76 145 100 S250 144 322 118 S424 82 495 100 S604 146 675 120 S775 82 846 104 S957 144 1028 118 S1140 88 1260 112" fill="none" stroke="var(--c)" stroke-width="170" stroke-linecap="round"/></svg>
+          <span>#D5E7F7</span><small>Azul claro</small>
+        </div>
       </div>
     </section>
   </main>
